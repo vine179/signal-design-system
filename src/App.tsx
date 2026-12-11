@@ -11,7 +11,6 @@ import { Problem } from './components/Problem'
 import { Reliability } from './components/Reliability'
 import { StackSection } from './components/StackSection'
 import { Command } from './components/Command'
-import { StatsBand } from './components/StatsBand'
 import { Customers } from './components/Customers'
 import { FAQ } from './components/FAQ'
 import { FinalCTA } from './components/FinalCTA'
@@ -45,7 +44,6 @@ function Home() {
       <Reliability />
       <StackSection />
       <Command />
-      <StatsBand />
       <Customers />
       <FAQ />
       <FinalCTA />

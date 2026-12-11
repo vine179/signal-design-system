@@ -149,7 +149,15 @@ export function Footer() {
           </div>
 
           <span className="micro text-[#8f8a82]">
-            Designed by Vine8
+            Designed by{' '}
+            <a
+              href="https://vine8.me/"
+              target="_blank"
+              rel="noreferrer"
+              className="text-[#c9c3b9] underline decoration-[#4a463f] underline-offset-[3px] transition-colors hover:text-orange hover:decoration-orange"
+            >
+              Vine8
+            </a>
           </span>
         </div>
 

@@ -1,5 +1,6 @@
 import { CheckIcon } from './Icons'
 import { ServerStack } from './ServerStack'
+import { useCountUp, useInView } from '../lib/hooks'
 
 const points = [
   '99.99% uptime SLA on Signal Cloud',
@@ -7,7 +8,47 @@ const points = [
   'Automatic horizontal scaling across regions',
 ]
 
+type Stat = {
+  value: number
+  decimals: number
+  prefix?: string
+  suffix?: string
+  label: string
+}
+
+const stats: Stat[] = [
+  { value: 12, decimals: 0, suffix: 'M+', label: 'Agent runs per day' },
+  { value: 99.99, decimals: 2, suffix: '%', label: 'Uptime' },
+  { value: 40, decimals: 0, suffix: '%', label: 'Lower token spend' },
+  { value: 10, decimals: 0, prefix: '<', label: 'Minutes to set up' },
+]
+
+function StatNumber({ stat, start }: { stat: Stat; start: boolean }) {
+  const value = useCountUp(stat.value, start, 1500)
+  const final = `${stat.prefix ?? ''}${stat.value.toFixed(stat.decimals)}${stat.suffix ?? ''}`
+  const display = `${stat.prefix ?? ''}${value.toFixed(stat.decimals)}${stat.suffix ?? ''}`
+
+  return (
+    <div className="flex flex-col gap-[clamp(8px,0.8vw,12px)]">
+      <span
+        className="stat-num font-mono text-[clamp(1.8rem,3.1vw,3rem)] leading-none font-normal tracking-[-0.04em] text-ink"
+        aria-hidden="true"
+      >
+        {display}
+      </span>
+      <span className="micro text-ink-soft" aria-hidden="true">
+        {stat.label}
+      </span>
+      <span className="sr-only">
+        {final} {stat.label}
+      </span>
+    </div>
+  )
+}
+
 export function Reliability() {
+  const [statsRef, statsSeen] = useInView<HTMLDivElement>(0.35)
+
   return (
     <section id="reliability" className="row border-t border-rule">
       <div className="rail" aria-hidden="true" />
@@ -52,6 +93,15 @@ export function Reliability() {
               ))}
             </ul>
           </div>
+        </div>
+
+        <div
+          ref={statsRef}
+          className="grid grid-cols-2 gap-x-[clamp(20px,3vw,56px)] gap-y-[clamp(24px,3vw,40px)] px-[clamp(16px,2.2vw,34px)] pt-[clamp(20px,2.6vw,40px)] pb-[clamp(34px,4.6vw,64px)] sm:grid-cols-4"
+        >
+          {stats.map((stat) => (
+            <StatNumber key={stat.label} stat={stat} start={statsSeen} />
+          ))}
         </div>
       </div>
 
