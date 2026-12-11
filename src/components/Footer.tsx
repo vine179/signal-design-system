@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { ArrowUpRight, Asterisk } from './Icons'
 
 const letters: Record<string, string[]> = {
@@ -10,18 +11,21 @@ const letters: Record<string, string[]> = {
 }
 
 const shades = ['#212120', '#262624', '#2b2b28', '#1d1d1b']
+const hotShades = ['#ff4d00', '#ff6a26', '#e64500', '#ff8a4d']
 
-const wordCells: { x: number; y: number; fill: string }[] = []
+const wordCells: { x: number; y: number; fill: string; hot: string }[] = []
 const WORD = 'SIGNAL'
 for (let li = 0; li < WORD.length; li += 1) {
   const grid = letters[WORD[li]]
   for (let row = 0; row < grid.length; row += 1) {
     for (let col = 0; col < grid[row].length; col += 1) {
       if (grid[row][col] !== '1') continue
+      const tone = (row * 3 + col + li * 2) % shades.length
       wordCells.push({
         x: li * 6 + col,
         y: row,
-        fill: shades[(row * 3 + col + li * 2) % shades.length],
+        fill: shades[tone],
+        hot: hotShades[tone],
       })
     }
   }
@@ -31,10 +35,19 @@ function SignalWordmark() {
   return (
     <svg
       viewBox="-0.4 -0.4 35.8 7.8"
-      className="h-auto w-full"
+      className="wordmark h-auto w-full"
       aria-hidden="true"
       focusable="false"
     >
+      {/* full-box hover target */}
+      <rect
+        x="-0.4"
+        y="-0.4"
+        width="35.8"
+        height="7.8"
+        fill="transparent"
+        pointerEvents="all"
+      />
       {wordCells.map((cell) => (
         <rect
           key={`${cell.x}-${cell.y}`}
@@ -43,6 +56,13 @@ function SignalWordmark() {
           width="0.9"
           height="0.9"
           fill={cell.fill}
+          className="word-cell"
+          style={
+            {
+              '--hot': cell.hot,
+              '--d': `${cell.x * 11}ms`,
+            } as CSSProperties
+          }
         />
       ))}
     </svg>

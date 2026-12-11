@@ -412,6 +412,25 @@
   }
 }
 
+/* Footer wordmark: pixels ignite left to right, then cool slowly on exit. */
+.wordmark {
+  transition: filter 900ms ease;
+}
+
+.wordmark:hover {
+  filter: drop-shadow(0 0 14px rgba(255, 77, 0, 0.22));
+}
+
+.wordmark .word-cell {
+  transition: fill 1300ms cubic-bezier(0.22, 0.61, 0.36, 1) 0ms;
+}
+
+.wordmark:hover .word-cell {
+  fill: var(--hot);
+  transition-duration: 150ms;
+  transition-delay: var(--d);
+}
+
 /* ---------- misc ---------- */
 
 .hairline-x {
@@ -498,7 +517,9 @@
   *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
     transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
   }
   .reveal {
     opacity: 1;
