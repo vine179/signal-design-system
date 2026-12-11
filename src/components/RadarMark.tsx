@@ -1,12 +1,18 @@
+import type { CSSProperties } from 'react'
+
 const frames = [400, 330, 262, 194, 126]
 
-const orangeSegments: Record<number, string[]> = {
-  400: ['M -188 -200 H -54', 'M 200 96 V 168'],
-  330: ['M 12 -165 H 118', 'M -165 -74 V 6'],
-  262: ['M 96 131 H 22', 'M -131 -96 V -24'],
-  194: ['M -97 -97 H -41', 'M 97 41 V 97'],
-  126: ['M -63 -16 V 40', 'M 16 -63 H 63'],
+/** Dash length for the travelling segment on each square, in user units. */
+const dashLength: Record<number, number> = {
+  400: 128,
+  330: 100,
+  262: 76,
+  194: 58,
+  126: 46,
 }
+
+/** Shared speed so every square moves at the same rate, in units per second. */
+const SPEED = 110
 
 export function RadarMark({ className = '' }: { className?: string }) {
   return (
@@ -29,6 +35,9 @@ export function RadarMark({ className = '' }: { className?: string }) {
 
       {frames.map((size, i) => {
         const h = size / 2
+        const perimeter = size * 4
+        const duration = (perimeter / SPEED).toFixed(2)
+
         return (
           <g key={size}>
             <rect
@@ -39,15 +48,20 @@ export function RadarMark({ className = '' }: { className?: string }) {
               stroke={i === 0 ? '#2f2f2b' : '#252523'}
               strokeWidth="1"
             />
-            {orangeSegments[size].map((d) => (
-              <path
-                key={d}
-                d={d}
-                stroke="#ff4d00"
-                strokeWidth={i < 2 ? 2.6 : 2}
-                strokeOpacity="0.9"
-              />
-            ))}
+            <path
+              d={`M ${-h} ${-h} H ${h} V ${h} H ${-h} Z`}
+              stroke="#ff4d00"
+              strokeWidth={i < 2 ? 2.6 : 2}
+              strokeOpacity="0.9"
+              style={
+                {
+                  strokeDasharray: `${dashLength[size]} ${perimeter / 2 - dashLength[size]}`,
+                  '--radar-loop': `${-perimeter / 2}px`,
+                  animation: `radar-square-flow ${duration}s linear infinite`,
+                  animationDelay: `-${(i * 1.7).toFixed(2)}s`,
+                } as CSSProperties
+              }
+            />
           </g>
         )
       })}
