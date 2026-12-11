@@ -230,6 +230,18 @@
   border-color: #0e0e0e;
 }
 
+/* Ghost buttons adapt to dark sections: light rule, light label. */
+.dark .btn-ghost {
+  border-color: rgba(246, 243, 237, 0.28);
+  color: #f6f3ed;
+}
+
+.dark .btn-ghost:hover {
+  background: #f6f3ed;
+  border-color: #f6f3ed;
+  color: #0d0d0d;
+}
+
 /* ---------- nav ---------- */
 
 .nav-link {
@@ -310,6 +322,13 @@
 @keyframes radar-square-flow {
   to {
     stroke-dashoffset: var(--radar-loop);
+  }
+}
+
+/* CTA spokes: a short dash travels from the centre to the outer ring. */
+@keyframes spoke-out {
+  to {
+    stroke-dashoffset: -52;
   }
 }
 

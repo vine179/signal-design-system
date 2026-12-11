@@ -55,7 +55,7 @@ export function Reliability() {
 
       <div className="col">
         <div className="grid lg:grid-cols-[1.02fr_1fr]">
-          <div className="hatch-fine relative flex items-center justify-center border-b border-rule px-[clamp(16px,3vw,48px)] py-[clamp(28px,3.6vw,52px)] lg:border-r lg:border-b-0">
+          <div className="relative flex items-center justify-center border-b border-rule px-[clamp(16px,3vw,48px)] py-[clamp(28px,3.6vw,52px)] lg:border-r lg:border-b-0">
             <span className="absolute top-3 left-3 size-2 border-t border-l border-[#cfc9be]" aria-hidden="true" />
             <span className="absolute top-3 right-3 size-2 border-t border-r border-[#cfc9be]" aria-hidden="true" />
             <span className="absolute bottom-3 left-3 size-2 border-b border-l border-[#cfc9be]" aria-hidden="true" />

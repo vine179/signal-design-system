@@ -1010,15 +1010,12 @@ export function DesignSystemPage() {
                   </button>
                 </div>
 
-                <div className="mt-4 flex flex-wrap items-center gap-3 border border-[#2b2b29] bg-[#0b0b0b] p-4">
+                <div className="dark mt-4 flex flex-wrap items-center gap-3 border border-[#2b2b29] bg-[#0b0b0b] p-4">
                   <button type="button" className="btn btn-light">
                     Start free
                     <ArrowUpRight />
                   </button>
-                  <button
-                    type="button"
-                    className="btn border border-[#3a3733] text-[#f6f3ed] transition-colors hover:border-[#f6f3ed]"
-                  >
+                  <button type="button" className="btn btn-ghost">
                     Talk to an engineer
                   </button>
                 </div>
@@ -1305,7 +1302,7 @@ const [ref, seen] = useInView<HTMLDivElement>(0.25)
                 ))}
               </div>
 
-              <div className="mt-3 border border-rule bg-[#0b0b0b] p-[clamp(16px,2vw,26px)]">
+              <div className="dark mt-3 border border-rule bg-[#0b0b0b] p-[clamp(16px,2vw,26px)]">
                 <span className="inline-flex items-center gap-2">
                   <span className="size-[4px] bg-orange" aria-hidden="true" />
                   <span className="micro text-[#b2ada4]">Get started</span>
@@ -1321,10 +1318,7 @@ const [ref, seen] = useInView<HTMLDivElement>(0.25)
                     Start free
                     <ArrowUpRight />
                   </button>
-                  <button
-                    type="button"
-                    className="btn border border-[#3a3733] text-[#f6f3ed] transition-colors hover:border-[#f6f3ed]"
-                  >
+                  <button type="button" className="btn btn-ghost">
                     Read the docs
                   </button>
                 </div>

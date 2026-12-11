@@ -127,11 +127,11 @@ export function HowItWorksPage() {
             copy="Each step is one call or one command. Signal keeps the state between them, so your repository stays small."
           />
 
-          <div className="mt-[clamp(28px,4vw,52px)] grid gap-px bg-rule sm:grid-cols-2 xl:grid-cols-4">
+          <div className="mt-[clamp(28px,4vw,52px)] grid gap-x-[clamp(26px,3vw,48px)] gap-y-[clamp(30px,3.4vw,44px)] sm:grid-cols-2 xl:grid-cols-4">
             {steps.map((step, i) => (
               <div
                 key={step.n}
-                className="reveal flex min-h-[clamp(200px,18vw,260px)] flex-col justify-between bg-paper p-[clamp(18px,1.8vw,26px)]"
+                className="reveal flex min-h-[clamp(200px,18vw,260px)] flex-col justify-between p-[clamp(18px,1.8vw,26px)] pb-0"
                 style={{ '--d': `${i * 80}ms` } as CSSProperties}
               >
                 <div>
@@ -148,7 +148,6 @@ export function HowItWorksPage() {
                     {step.copy}
                   </p>
                 </div>
-                <div className="mt-6 h-px bg-rule" />
               </div>
             ))}
           </div>

@@ -1,5 +1,9 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { ArrowUpRight } from './Icons'
+import { useReducedMotion } from '../lib/hooks'
+
+const SPOKE_ANGLES = Array.from({ length: 12 }, (_, i) => (i * 30 * Math.PI) / 180)
+const SPOKE_SPEEDS = [3.4, 4.6, 2.8, 5.2, 3.9, 4.2, 3.1, 5.5, 2.6, 4.9, 3.7, 4.4]
 
 const cornerMarks = [
   'top-2 left-2 border-t border-l',
@@ -241,6 +245,8 @@ export function PageCta({
   primary?: { label: string; href: string }
   secondary?: { label: string; href: string }
 }) {
+  const reduced = useReducedMotion()
+
   return (
     <PageSection dark>
       <div className="grid items-center gap-[clamp(28px,4vw,56px)] px-[clamp(12px,1.05vw,14px)] py-[clamp(44px,6vw,86px)] lg:grid-cols-[1.1fr_0.9fr]">
@@ -262,7 +268,7 @@ export function PageCta({
             </a>
             <a
               href={secondary.href}
-              className="btn border border-[#3a3733] text-[#f6f3ed] transition-colors hover:border-[#f6f3ed]"
+              className="btn btn-ghost"
             >
               {secondary.label}
             </a>
@@ -281,9 +287,8 @@ export function PageCta({
             strokeLinecap="round"
             opacity="0.8"
           >
-            {Array.from({ length: 12 }, (_, i) => {
-              const rad = (i * 30 * Math.PI) / 180
-              return (
+            <g opacity="0.5">
+              {SPOKE_ANGLES.map((rad, i) => (
                 <line
                   key={i}
                   x1={100 + Math.cos(rad) * 34}
@@ -291,8 +296,26 @@ export function PageCta({
                   x2={100 + Math.cos(rad) * 86}
                   y2={100 + Math.sin(rad) * 86}
                 />
-              )
-            })}
+              ))}
+            </g>
+
+            {!reduced &&
+              SPOKE_ANGLES.map((rad, i) => (
+                <line
+                  key={`pulse-${i}`}
+                  x1={100 + Math.cos(rad) * 34}
+                  y1={100 + Math.sin(rad) * 34}
+                  x2={100 + Math.cos(rad) * 86}
+                  y2={100 + Math.sin(rad) * 86}
+                  strokeWidth="1.6"
+                  strokeDasharray="11 41"
+                  style={{
+                    animation: `spoke-out ${SPOKE_SPEEDS[i]}s linear infinite`,
+                    animationDelay: `-${((i * 0.61) % SPOKE_SPEEDS[i]).toFixed(2)}s`,
+                  }}
+                />
+              ))}
+
             <circle cx="100" cy="100" r="22" strokeDasharray="1 5" />
             <circle cx="100" cy="100" r="5" />
           </svg>

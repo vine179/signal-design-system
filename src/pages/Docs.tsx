@@ -1,6 +1,7 @@
-import type { CSSProperties } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { ArrowUpRight, CheckIcon } from '../components/Icons'
 import { DotMark, FigureFrame, PageCta, PageHero, PageSection, SectionIntro } from '../components/Page'
+import { useReducedMotion } from '../lib/hooks'
 
 const categories = [
   {
@@ -53,18 +54,50 @@ const steps = [
   },
 ]
 
+const terminalLines = [
+  { text: 'npm install @signal/sdk' },
+  { text: 'signal init support-triage', note: 'agent.ts' },
+  { text: 'signal deploy ./agent.ts', note: 'v12 live' },
+]
+
+const terminalStarts = terminalLines.map((_, i) =>
+  terminalLines.slice(0, i).reduce((n, line) => n + line.text.length, 0),
+)
+const terminalTotal = terminalLines.reduce((n, line) => n + line.text.length, 0)
+const terminalBreaks = terminalStarts.map((start, i) => start + terminalLines[i].text.length)
+
 function QuickstartTerminal() {
-  const lines = [
-    { prompt: true, text: 'npm install @signal/sdk' },
-    { prompt: true, text: 'signal init support-triage', note: 'agent.ts' },
-    { prompt: true, text: 'signal deploy ./agent.ts', note: 'v12 live' },
-  ]
+  const reduced = useReducedMotion()
+  const [typed, setTyped] = useState(0)
+  const shown = reduced ? terminalTotal : typed
+
+  useEffect(() => {
+    if (reduced || shown >= terminalTotal) return
+
+    const pause = terminalBreaks.includes(shown)
+    const id = window.setTimeout(
+      () => setTyped((n) => Math.min(terminalTotal, n + 1)),
+      pause ? 480 : 26 + Math.random() * 34,
+    )
+    return () => window.clearTimeout(id)
+  }, [shown, reduced])
+
+  const done = shown >= terminalTotal
 
   return (
     <FigureFrame caption="Quickstart / zsh" note="SDK v12.4">
       <div className="border border-[#2b2b29] bg-[#0f0f0e]">
-        <div className="flex items-center justify-between border-b border-[#2b2b29] px-4 py-3">
-          <span className="flex items-center gap-1.5" aria-hidden="true">
+        <span className="sr-only">
+          Quickstart commands: npm install @signal/sdk; signal init
+          support-triage, writes agent.ts; signal deploy ./agent.ts, version v12
+          live.
+        </span>
+
+        <div
+          aria-hidden="true"
+          className="flex items-center justify-between border-b border-[#2b2b29] px-4 py-3"
+        >
+          <span className="flex items-center gap-1.5">
             <span className="size-[6px] rounded-full bg-[#3a3733]" />
             <span className="size-[6px] rounded-full bg-[#3a3733]" />
             <span className="size-[6px] rounded-full bg-orange" />
@@ -72,28 +105,58 @@ function QuickstartTerminal() {
           <span className="micro text-[#8f8a82]">quickstart.sh</span>
         </div>
 
-        <div className="space-y-3 px-4 py-[clamp(16px,2vw,24px)] font-mono text-[clamp(10px,0.82vw,12px)] leading-relaxed">
-          {lines.map((line, i) => (
-            <div key={line.text}>
-              <div className="flex gap-2">
-                <span className="text-orange">$</span>
-                <span className="text-[#e6e1d9]">{line.text}</span>
+        <div
+          aria-hidden="true"
+          className="space-y-3 px-4 py-[clamp(16px,2vw,24px)] font-mono text-[clamp(10px,0.82vw,12px)] leading-relaxed"
+        >
+          {terminalLines.map((line, i) => {
+            const start = terminalStarts[i]
+            const local = Math.max(0, Math.min(line.text.length, shown - start))
+            const lineDone = shown >= start + line.text.length
+            const current = shown >= start && shown < start + line.text.length
+
+            return (
+              <div
+                key={line.text}
+                className={shown >= start ? '' : 'invisible'}
+              >
+                <div className="flex gap-2">
+                  <span className="text-orange">$</span>
+                  <span className="text-[#e6e1d9]">
+                    {line.text.slice(0, local)}
+                    {current && (
+                      <span className="ml-0.5 inline-block h-[1em] w-[6px] translate-y-[1px] animate-pulse bg-[#e6e1d9]" />
+                    )}
+                  </span>
+                </div>
+                {line.note && (
+                  <div
+                    className={`mt-1 flex items-center gap-1.5 pl-4 text-[#8f8a82] ${
+                      lineDone ? '' : 'invisible'
+                    }`}
+                  >
+                    <CheckIcon size={9} className="text-orange" />
+                    {line.note}
+                  </div>
+                )}
+                {i === terminalLines.length - 1 && (
+                  <div
+                    className={`mt-1 flex items-center gap-1.5 pl-4 text-[#8f8a82] ${
+                      done ? '' : 'invisible'
+                    }`}
+                  >
+                    <span className="size-[4px] bg-orange live-dot" />
+                    support-triage@v12 live
+                  </div>
+                )}
               </div>
-              {line.note && (
-                <div className="mt-1 flex items-center gap-1.5 pl-4 text-[#8f8a82]">
-                  <CheckIcon size={9} className="text-orange" />
-                  {line.note}
-                </div>
-              )}
-              {i === lines.length - 1 && (
-                <div className="mt-1 flex items-center gap-1.5 pl-4 text-[#8f8a82]">
-                  <span className="size-[4px] bg-orange live-dot" />
-                  support-triage@v12 live
-                </div>
-              )}
-            </div>
-          ))}
-          <div className="flex gap-2 pt-1 text-[#8f8a82]">
+            )
+          })}
+          <div
+            className={`flex gap-2 pt-1 text-[#8f8a82] ${
+              done ? '' : 'invisible'
+            }`}
+          >
             <span>$</span>
             <span className="inline-block h-[13px] w-[7px] animate-pulse bg-[#e6e1d9]" />
           </div>
