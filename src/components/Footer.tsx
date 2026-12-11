@@ -130,7 +130,7 @@ export function Footer() {
           </div>
 
           <span className="micro text-[#8f8a82]">
-            Designed by The Redd Studio
+            Designed by Vine8
           </span>
         </div>
 
