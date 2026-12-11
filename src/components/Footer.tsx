@@ -60,7 +60,6 @@ function SignalWordmark() {
           style={
             {
               '--hot': cell.hot,
-              '--d': `${cell.x * 11}ms`,
             } as CSSProperties
           }
         />

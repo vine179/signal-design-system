@@ -412,23 +412,15 @@
   }
 }
 
-/* Footer wordmark: pixels ignite left to right, then cool slowly on exit. */
-.wordmark {
-  transition: filter 900ms ease;
-}
-
-.wordmark:hover {
-  filter: drop-shadow(0 0 14px rgba(255, 77, 0, 0.22));
-}
-
+/* Footer wordmark: each pixel ignites on its own, then cools slowly. */
 .wordmark .word-cell {
   transition: fill 1300ms cubic-bezier(0.22, 0.61, 0.36, 1) 0ms;
 }
 
-.wordmark:hover .word-cell {
+.wordmark .word-cell:hover {
   fill: var(--hot);
-  transition-duration: 150ms;
-  transition-delay: var(--d);
+  transition-duration: 90ms;
+  filter: drop-shadow(0 0 2.5px rgba(255, 77, 0, 0.55));
 }
 
 /* ---------- misc ---------- */
