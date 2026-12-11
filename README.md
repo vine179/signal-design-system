@@ -58,6 +58,8 @@ scale, the 13.2% rail grid, motion, the icon and illustration libraries, every
 component with a live example, and the accessibility and extension rules. It is
 linked from the footer legal row, not the top navigation.
 
+- The page is presented without the global top navigation; navigation is
+  handled by the in-page index and the footer.
 - All components are named exports; no provider or theme wrapper.
 - Small orange text uses `.text-orange-text` (#b83a00); bright orange is for
   marks, dots and display type.

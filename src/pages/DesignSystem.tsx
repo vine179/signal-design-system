@@ -502,7 +502,7 @@ function AccordionDemo() {
 
 export function DesignSystemPage() {
   return (
-    <>
+    <div className="ds-page">
       <PageHero
         eyebrow="Design system · v1.0"
         title={
@@ -532,7 +532,7 @@ export function DesignSystemPage() {
           <aside className="hidden border-r border-rule lg:block">
             <nav
               aria-label="Design system sections"
-              className="sticky top-[84px] max-h-[calc(100vh-100px)] overflow-y-auto px-[clamp(14px,1.4vw,20px)] py-[clamp(24px,2.8vw,36px)]"
+              className="sticky top-4 max-h-[calc(100vh-32px)] overflow-y-auto px-[clamp(14px,1.4vw,20px)] py-[clamp(24px,2.8vw,36px)]"
             >
               <span className="micro text-ink-mute">On this page</span>
               <div className="mt-4 space-y-5">
@@ -1534,6 +1534,6 @@ import { useInView, useReveal } from '../lib/hooks'`}
           </div>
         </div>
       </PageSection>
-    </>
+    </div>
   )
 }

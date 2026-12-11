@@ -68,6 +68,10 @@
     scroll-margin-top: 76px;
   }
 
+  .ds-page section[id] {
+    scroll-margin-top: 16px;
+  }
+
   ::selection {
     background: var(--color-orange);
     color: #fff;

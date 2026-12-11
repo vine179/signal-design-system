@@ -82,7 +82,7 @@ export default function App() {
 
   return (
     <div className="sheet" ref={sheetRef}>
-      <Nav path={path} />
+      {path !== '/design-system' && <Nav path={path} />}
       <main>
         <Page />
       </main>
