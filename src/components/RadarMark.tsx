@@ -1,18 +1,18 @@
 import type { CSSProperties } from 'react'
 
-const frames = [400, 330, 262, 194, 126]
-
-/** Dash length for the travelling segment on each square, in user units. */
-const dashLength: Record<number, number> = {
-  400: 128,
-  330: 100,
-  262: 76,
-  194: 58,
-  126: 46,
-}
-
-/** Shared speed so every square moves at the same rate, in units per second. */
-const SPEED = 110
+/**
+ * Concentric squares, each with two travelling orange segments.
+ * Every segment has its own length and duration, so all ten move at
+ * different speeds. A segment advances one full perimeter per cycle,
+ * which makes the loop seamless.
+ */
+const squares = [
+  { size: 400, dashes: [{ length: 134, duration: 24 }, { length: 72, duration: 17 }] },
+  { size: 330, dashes: [{ length: 106, duration: 14 }, { length: 80, duration: 10 }] },
+  { size: 262, dashes: [{ length: 74, duration: 12 }, { length: 72, duration: 8 }] },
+  { size: 194, dashes: [{ length: 56, duration: 9 }, { length: 56, duration: 6.5 }] },
+  { size: 126, dashes: [{ length: 56, duration: 7 }, { length: 47, duration: 4.5 }] },
+]
 
 export function RadarMark({ className = '' }: { className?: string }) {
   return (
@@ -33,10 +33,9 @@ export function RadarMark({ className = '' }: { className?: string }) {
 
       <rect x="-230" y="-230" width="460" height="460" fill="url(#radar-dots)" />
 
-      {frames.map((size, i) => {
+      {squares.map(({ size, dashes }, i) => {
         const h = size / 2
         const perimeter = size * 4
-        const duration = (perimeter / SPEED).toFixed(2)
 
         return (
           <g key={size}>
@@ -48,20 +47,23 @@ export function RadarMark({ className = '' }: { className?: string }) {
               stroke={i === 0 ? '#2f2f2b' : '#252523'}
               strokeWidth="1"
             />
-            <path
-              d={`M ${-h} ${-h} H ${h} V ${h} H ${-h} Z`}
-              stroke="#ff4d00"
-              strokeWidth={i < 2 ? 2.6 : 2}
-              strokeOpacity="0.9"
-              style={
-                {
-                  strokeDasharray: `${dashLength[size]} ${perimeter / 2 - dashLength[size]}`,
-                  '--radar-loop': `${-perimeter / 2}px`,
-                  animation: `radar-square-flow ${duration}s linear infinite`,
-                  animationDelay: `-${(i * 1.7).toFixed(2)}s`,
-                } as CSSProperties
-              }
-            />
+            {dashes.map(({ length, duration }, j) => (
+              <path
+                key={j}
+                d={`M ${-h} ${-h} H ${h} V ${h} H ${-h} Z`}
+                stroke="#ff4d00"
+                strokeWidth={i < 2 ? 2.6 : 2}
+                strokeOpacity="0.9"
+                style={
+                  {
+                    strokeDasharray: `${length} ${perimeter - length}`,
+                    '--radar-loop': `${-perimeter}px`,
+                    animation: `radar-square-flow ${duration}s linear infinite`,
+                    animationDelay: `-${((j === 0 ? 0.12 : 0.58) * duration + i * 0.37).toFixed(2)}s`,
+                  } as CSSProperties
+                }
+              />
+            ))}
           </g>
         )
       })}

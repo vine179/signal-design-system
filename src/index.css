@@ -306,7 +306,7 @@
 }
 
 /* Orange segments travelling around the radar squares.
-   One loop advances exactly one dash period, so the reset is invisible. */
+   One loop advances exactly one full perimeter, so the reset is invisible. */
 @keyframes radar-square-flow {
   to {
     stroke-dashoffset: var(--radar-loop);
